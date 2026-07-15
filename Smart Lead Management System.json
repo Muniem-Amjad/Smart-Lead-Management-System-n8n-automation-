@@ -1,0 +1,832 @@
+{
+  "name": "Smart Lead Management System",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d42becb4-2c84-4fe6-a147-f43cc6cacd2b",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1296,
+        224
+      ],
+      "id": "1385b671-145c-4504-a3c8-6f73b7acc9eb",
+      "name": "Webhook",
+      "webhookId": "d42becb4-2c84-4fe6-a147-f43cc6cacd2b"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg",
+          "mode": "list",
+          "cachedResultName": "Smart Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Updated",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Business Email",
+              "lookupValue": "={{ $json.body[\"Business Email\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1072,
+        224
+      ],
+      "id": "e4a578d9-2de6-40e8-883c-8ccf1d793e0d",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xhNvvuO9Tv5vRl51",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg",
+          "mode": "list",
+          "cachedResultName": "Smart Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Updated",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $('Webhook').item.json.body[\"Full Name\"] }}",
+            "Business Email": "={{ $('Webhook').item.json.body[\"Business Email\"] }}",
+            "Phone Number": "={{ $('Webhook').item.json.body[\"Phone Number\"] }}",
+            "Job Title": "={{ $('Webhook').item.json.body[\"Job Title\"] }}",
+            "Company Name": "={{ $('Webhook').item.json.body[\"Company name\"] }}",
+            "Company Website": "={{ $('Webhook').item.json.body[\"Company website\"] }}",
+            "Industry": "={{ $('Webhook').item.json.body.Industry }}",
+            "Company Size": "={{ $('Webhook').item.json.body[\"Company Size\"] }}",
+            "Service Interested In": "={{ $('Webhook').item.json.body[\"Which services are you interested in?\"][0] }}",
+            "Project Requirements": "={{ $('Webhook').item.json.body[\"Briefly describe your requirements  \"] }}",
+            "Estimated Budget": "={{ $('Webhook').item.json.body[\"Estimated Budget\"] }}",
+            "Expected Timeline": "={{ $('Webhook').item.json.body[\"Expected Timeline  \"] }}",
+            "Preferred Contact Method": "={{ $('Webhook').item.json.body[\"Preferred Contact Method\"][0] }}",
+            "Lead Source": "={{ $('Webhook').item.json.body[\"How did you hear about us?  \"][0] }}",
+            "Consent Status": "={{ $('Webhook').item.json.body.Consent[0] }}",
+            "Submission Timestamp": "={{ $now.toFormat('dd-MM-yyyy HH:mm') }}",
+            "row_number": 0,
+            "Status": "Updated"
+          },
+          "matchingColumns": [
+            "Business Email"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Email",
+              "displayName": "Business Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Size",
+              "displayName": "Company Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service Interested In",
+              "displayName": "Service Interested In",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Requirements",
+              "displayName": "Project Requirements",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimated Budget",
+              "displayName": "Estimated Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Expected Timeline",
+              "displayName": "Expected Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Contact Method",
+              "displayName": "Preferred Contact Method",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Source",
+              "displayName": "Lead Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent Status",
+              "displayName": "Consent Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submission Timestamp",
+              "displayName": "Submission Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -624,
+        32
+      ],
+      "id": "98301ad9-9ce0-4847-8849-c7dce0289c55",
+      "name": "Update row in sheet",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xhNvvuO9Tv5vRl51",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg",
+          "mode": "list",
+          "cachedResultName": "Smart Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Updated",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $('Webhook').item.json.body[\"Full Name\"] }}",
+            "Business Email": "={{ $('Webhook').item.json.body[\"Business Email\"] }}",
+            "Phone Number": "={{ $('Webhook').item.json.body[\"Phone Number\"] }}",
+            "Job Title": "={{ $('Webhook').item.json.body[\"Job Title\"] }}",
+            "Company Name": "={{ $('Webhook').item.json.body[\"Company name\"] }}",
+            "Company Website": "={{ $('Webhook').item.json.body[\"Company website\"] }}",
+            "Industry": "={{ $('Webhook').item.json.body.Industry }}",
+            "Service Interested In": "={{ $('Webhook').item.json.body[\"Which services are you interested in?\"].join(\", \") }}",
+            "Project Requirements": "={{ $('Webhook').item.json.body[\"Briefly describe your requirements  \"] }}",
+            "Estimated Budget": "={{ $('Webhook').item.json.body[\"Estimated Budget\"] }}",
+            "Expected Timeline": "={{ $('Webhook').item.json.body[\"Expected Timeline  \"] }}",
+            "Preferred Contact Method": "={{ $('Webhook').item.json.body[\"Preferred Contact Method\"].join(\", \")}}",
+            "Consent Status": "={{ $('Webhook').item.json.body.Consent[0] }}",
+            "Submission Timestamp": "={{ $now.toFormat('dd-MM-yyyy HH:mm') }}",
+            "Status": "=Append",
+            "Company Size": "={{ $('Webhook').item.json.body[\"Company Size\"] }}",
+            "Lead ID": "={{ $json.leadId }}",
+            "Lead Source": "={{ $('Webhook').item.json.body[\"How did you hear about us?  \"].join(\", \") }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Email",
+              "displayName": "Business Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Size",
+              "displayName": "Company Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service Interested In",
+              "displayName": "Service Interested In",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Requirements",
+              "displayName": "Project Requirements",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimated Budget",
+              "displayName": "Estimated Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Expected Timeline",
+              "displayName": "Expected Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Contact Method",
+              "displayName": "Preferred Contact Method",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Source",
+              "displayName": "Lead Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent Status",
+              "displayName": "Consent Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submission Timestamp",
+              "displayName": "Submission Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        320
+      ],
+      "id": "3e0db007-721c-4341-b1e3-d6e5015a77c6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xhNvvuO9Tv5vRl51",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\n\nlet maxNum = 0;\nfor (const row of rows) {\n  const id = row.json[\"Lead ID\"] || \"\";\n  const match = id.match(/LD-(\\d+)/);\n  if (match) {\n    const num = parseInt(match[1], 10);\n    if (num > maxNum) maxNum = num;\n  }\n}\n\nconst newId = `LD-${String(maxNum + 1).padStart(3, \"0\")}`;\n\nreturn [{\n  json: {\n    leadId: newId\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        416
+      ],
+      "id": "21f23ed0-01d4-4161-8fa1-df059f86aeef",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "content": "Smart Lead Management Workflow (Fixed)\n\n• Receive Google Form submission (Webhook)\n• Look up existing lead by Business Email (filtered - returns 0 or 1 row)\n• Lead found?\n       → Yes: Update row + send \"updated\" email + Discord ping\n       → No: Count rows, generate next Lead ID, append new row,\n              send welcome email + Discord ping",
+        "height": 288,
+        "width": 448
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1872,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "67d9ce1f-fd77-46ae-8d9c-18b22dde4dd7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "052d10ea-2ce5-4754-b37e-8f2c2affe038",
+              "leftValue": "={{ $json[\"Business Email\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -848,
+        224
+      ],
+      "id": "c0bec82c-344c-4f72-b8c5-64ff0af1303f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg",
+          "mode": "list",
+          "cachedResultName": "Smart Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Updated",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D-5zBlVAmWHJZhsQwLNbdDbIa8sBkR3V9_Qb6UZnepg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -624,
+        416
+      ],
+      "id": "5f312be3-a73a-4974-9b15-ff11ce2719cd",
+      "name": "Get all rows (for ID)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xhNvvuO9Tv5vRl51",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=🟢 New Lead Created\n\nLead ID: {{ $('Code in JavaScript').item.json.leadId }}\nName: {{ $json[\"Full Name\"] }}\nCompany: {{ $json[\"Company Name\"] }}\n\nA new company has been added to the database.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        48,
+        320
+      ],
+      "id": "1144fbb5-affb-4d36-9f69-823a6fe7dbd9",
+      "name": "New Lead creation",
+      "webhookId": "bb9dc745-90c7-462f-9ee0-20f771aa0c87",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "2ImnOklkG09YCgNg",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=🟡 Existing Lead Updated\n\nName: {{ $json[\"Full Name\"] }}\nCompany: {{ $json[\"Company Name\"] }}\n\nAn existing lead has submitted a new inquiry. The record has been updated successfully.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        32
+      ],
+      "id": "ccf6c538-2bc3-4221-91d9-8495fdaf56cf",
+      "name": "Updating an existing Lead notification",
+      "webhookId": "bb9dc745-90c7-462f-9ee0-20f771aa0c87",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "2ImnOklkG09YCgNg",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body[\"Business Email\"] }}",
+        "subject": "Thank You for Your Updated Inquiry",
+        "emailType": "text",
+        "message": "=Dear {{ $('Webhook').item.json.body[\"Full Name\"] }},\n\nThank you for updating your inquiry with us.\n\nWe noticed that your company,{{ $('Webhook').item.json.body[\"Company name\"] }}\", is already registered in our system. We've successfully updated your information and recorded your latest requirements.\n\nOur team is reviewing your request and will reach out if any additional information is needed. We appreciate your continued interest in our services and look forward to assisting you.\n\nIf you have any questions or would like to provide further details, simply reply to this email.\n\nBest regards,\n\nBusiness Solutions Team\nSmart Lead Management System\nsupport@company.com",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -624,
+        224
+      ],
+      "id": "c129b7e2-1cfd-4b77-945a-0760e390c083",
+      "name": "Send a message(updation)",
+      "webhookId": "c77be104-bcbc-4595-98f7-0e7351e1f348",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QmetRVwkcT54RJ6X",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body[\"Business Email\"] }}",
+        "subject": "Welcome! We've Received Your Consultation Request",
+        "emailType": "text",
+        "message": "=Dear {{ $('Webhook').item.json.body[\"Full Name\"] }},\n\nThank you for contacting us.\n\nWe're excited to receive your consultation request from \"{{ $('Webhook').item.json.body[\"Company name\"] }}\". Your information has been successfully recorded, and a dedicated lead has been created in our system.\n\nOur team will review your business requirements and contact you shortly with a personalized response based on your needs.\n\nWe appreciate the opportunity to work with you and look forward to helping your business achieve its goals.\n\nThank you for choosing us.\n\nBest regards,\n\nBusiness Solutions Team\nSmart Lead Management System\nsupport@company.com",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -176,
+        512
+      ],
+      "id": "23aef313-87b5-433a-b252-7918c85c2e2d",
+      "name": "Send a message(appending)",
+      "webhookId": "c77be104-bcbc-4595-98f7-0e7351e1f348",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QmetRVwkcT54RJ6X",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message(updation)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get all rows (for ID)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all rows (for ID)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message(appending)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Updating an existing Lead notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "New Lead creation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8e302f3f-ebb4-4333-ae9f-ed15d1020207",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ec978b1bd24a78d2c471cd1309c6874360942288393a535236eaa731126582e7"
+  },
+  "nodeGroups": [],
+  "id": "HeXnfKoQZSqvSEI3",
+  "tags": []
+}
